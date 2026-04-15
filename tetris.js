@@ -637,6 +637,10 @@ function finishClearLines() {
     // Remove completed lines
     for (let row of animatingLines) {
         board.splice(row, 1);
+    }
+
+    // Add empty rows at the top
+    for (let i = 0; i < linesCleared; i++) {
         board.unshift(new Array(BOARD_WIDTH).fill(0));
     }
 
