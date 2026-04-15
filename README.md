@@ -115,11 +115,7 @@ tetris/
 
 ## 📱 Mobile Support
 
-The game includes responsive design for mobile devices:
-- Touch controls (tap areas for movement)
-- Scaled UI elements
-- Optimized layout for smaller screens
-- Maintains full functionality on mobile
+In progresssssssss
 
 ## 🎵 Audio Features
 
@@ -129,8 +125,10 @@ The game includes responsive design for mobile devices:
 - **Level Up**: Ascending notes
 - **Game Over**: Descending melody
 - **Hard Drop**: Deep bass tone
-- **Master Volume**: Adjustable sound levels
+- **Master Volume**: Adjustable sound levels (0.5 default)
 - **Toggle Control**: Easy sound on/off
+- **Auto-Resume**: Audio automatically enables after first user interaction (browser requirement)
+- **Modern Browser Support**: Handles suspended audio contexts in Chrome, Firefox, Safari, and Edge
 
 ## 🚀 Future Enhancements
 
@@ -143,10 +141,18 @@ Potential improvements for future versions:
 - Mobile app versions
 - Advanced scoring systems
 
+## 🔊 Audio Troubleshooting
+
+**Sound not working?**
+- Audio automatically enables after your first interaction with the page (click, key press, or touch)
+- Click the sound toggle button (🔊/🔇) if sound is still not working
+- Check browser settings - some browsers block autoplay audio
+- Sound requires Web Audio API support (most modern browsers have this)
+
 ## 📄 License
 
 This project is open source. Feel free to use, modify, and distribute the code.
 
-## 🎮 Enjoy Playing!
-
-Challenge yourself to achieve higher scores and reach new levels. Can you get that perfect Tetris? 🧩✨
+## Repository
+[Link](https://github.com/lsalez/tetris)
+Luis Salez.
