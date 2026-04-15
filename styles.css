@@ -134,4 +134,23 @@ button:disabled {
         width: 100%;
         max-width: 300px;
     }
+
+    /* Mobile touch improvements */
+    #tetris-canvas {
+        touch-action: none; /* Prevent default touch behaviors */
+        user-select: none; /* Prevent text selection */
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+    }
+
+    button {
+        min-height: 44px; /* Minimum touch target size */
+        font-size: 16px; /* Prevent zoom on iOS */
+    }
+
+    .controls p {
+        font-size: 12px;
+        line-height: 1.4;
+    }
 }

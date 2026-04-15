@@ -10,7 +10,7 @@
     <div class="game-container">
         <h1>Tetris</h1>
         <div class="game-area">
-            <canvas id="tetris-canvas" width="300" height="600"></canvas>
+            <canvas id="tetris-canvas" width="300" height="600" tabindex="0"></canvas>
             <div class="game-info">
                 <div class="score-display">
                     <h3>Score</h3>
@@ -31,8 +31,8 @@
             </div>
         </div>
         <div class="controls">
-            <p>Use arrow keys to move and rotate pieces</p>
-            <p>Space bar for hard drop</p>
+            <p><strong>Desktop:</strong> Arrow keys to move, up arrow to rotate, space for hard drop</p>
+            <p><strong>Mobile:</strong> Tap to rotate, double tap for hard drop, swipe to move</p>
             <button id="start-btn">Start Game</button>
             <button id="pause-btn" disabled>Pause</button>
             <button id="sound-btn" onclick="toggleSound()">🔊</button>

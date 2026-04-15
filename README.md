@@ -12,7 +12,7 @@ A classic Tetris game implemented in vanilla JavaScript, HTML5 Canvas, and CSS3.
 - **Next Piece Preview**: See what's coming next
 - **Pause/Resume**: Take breaks during gameplay
 - **Hard Drop**: Instant drop with spacebar for faster gameplay
-- **Responsive Design**: Play on desktop or mobile devices
+- **Mobile Touch Controls**: Full gesture support (tap, swipe, double-tap) for mobile gameplay
 - **Game Over Detection**: Automatic game end when pieces reach the top
 
 ## 🚀 How to Play
@@ -24,10 +24,20 @@ A classic Tetris game implemented in vanilla JavaScript, HTML5 Canvas, and CSS3.
 4. No installation or server required - runs entirely in the browser
 
 ### Controls
+
+#### Desktop Controls
 - **← → Arrow Keys**: Move piece left/right
 - **↓ Arrow Key**: Soft drop (move down faster)
 - **↑ Arrow Key**: Rotate piece clockwise
 - **Space Bar**: Hard drop (instant drop to bottom)
+
+#### Mobile/Touch Controls
+- **Tap**: Rotate piece clockwise
+- **Swipe Left**: Move piece left
+- **Swipe Right**: Move piece right
+- **Swipe Down**: Hard drop (instant drop to bottom)
+
+#### Universal Controls
 - **Start Button**: Start new game or restart
 - **Pause Button**: Pause/resume gameplay
 - **Sound Button**: Toggle sound effects on/off
@@ -115,7 +125,26 @@ tetris/
 
 ## 📱 Mobile Support
 
-In progresssssssss
+The game is fully optimized for mobile devices with intuitive touch controls:
+
+### Mobile Features
+- **Responsive Design**: Layout adapts to mobile screen sizes
+- **Touch Controls**: Natural gesture-based gameplay
+- **Optimized UI**: Larger touch targets and mobile-friendly interface
+- **No App Required**: Runs directly in mobile browsers
+- **Cross-Platform**: Works on iOS Safari, Chrome Mobile, Firefox Mobile, and other modern mobile browsers
+
+### Mobile Controls Guide
+- **Single Tap**: Rotate the current Tetromino piece clockwise
+- **Swipe Left/Right**: Move the piece horizontally
+- **Swipe Down**: Perform a hard drop (instantly drop piece to bottom)
+- **Start/Pause/Sound Buttons**: Touch-friendly buttons for game control
+
+### Mobile Optimizations
+- **Touch Action Prevention**: Eliminates unwanted scrolling and zooming
+- **Minimum Touch Targets**: 44px minimum button size for accessibility
+- **Text Selection Disabled**: Prevents accidental text selection during gameplay
+- **Responsive Layout**: Game board and UI adapt to different screen orientations
 
 ## 🎵 Audio Features
 
@@ -138,7 +167,6 @@ Potential improvements for future versions:
 - Customizable controls
 - Theme selection
 - Multiplayer support
-- Mobile app versions
 - Advanced scoring systems
 
 ## 🔊 Audio Troubleshooting

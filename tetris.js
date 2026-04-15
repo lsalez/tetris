@@ -356,6 +356,16 @@ let audioContext = null;
 let soundEnabled = true;
 let masterVolume = 0.5;
 
+// Touch/mouse input variables
+let touchStartX = 0;
+let touchStartY = 0;
+let touchStartTime = 0;
+let touchMoved = false;
+let lastTapTime = 0;
+const DOUBLE_TAP_THRESHOLD = 300; // milliseconds
+const SWIPE_THRESHOLD = 50; // pixels
+const SWIPE_VELOCITY_THRESHOLD = 0.3; // pixels per millisecond
+
 // Initialize the game
 function init() {
     // Get canvas elements
@@ -374,6 +384,11 @@ function init() {
     document.getElementById('start-btn').addEventListener('click', startGame);
     document.getElementById('pause-btn').addEventListener('click', pauseGame);
     document.addEventListener('keydown', handleKeyPress);
+
+    // Touch event listeners for mobile controls
+    canvas.addEventListener('touchstart', handleTouchStart, { passive: false });
+    canvas.addEventListener('touchmove', handleTouchMove, { passive: false });
+    canvas.addEventListener('touchend', handleTouchEnd, { passive: false });
 
     // Set up audio resume on user interaction
     const resumeOnInteraction = async () => {
@@ -797,6 +812,67 @@ function handleKeyPress(event) {
             event.preventDefault();
             hardDrop();
             break;
+    }
+}
+
+// Handle touch start
+function handleTouchStart(event) {
+    event.preventDefault();
+    if (!gameRunning || gamePaused || !currentPiece) return;
+
+    const touch = event.touches[0];
+    touchStartX = touch.clientX;
+    touchStartY = touch.clientY;
+    touchStartTime = Date.now();
+    touchMoved = false;
+}
+
+// Handle touch move
+function handleTouchMove(event) {
+    event.preventDefault();
+    if (!gameRunning || gamePaused || !currentPiece) return;
+
+    touchMoved = true;
+}
+
+// Handle touch end
+function handleTouchEnd(event) {
+    event.preventDefault();
+    if (!gameRunning || gamePaused || !currentPiece) return;
+
+    const touch = event.changedTouches[0];
+    const touchEndX = touch.clientX;
+    const touchEndY = touch.clientY;
+    const touchEndTime = Date.now();
+
+    const deltaX = touchEndX - touchStartX;
+    const deltaY = touchEndY - touchStartY;
+    const deltaTime = touchEndTime - touchStartTime;
+
+    // Check for swipe gestures
+    if (touchMoved && deltaTime < 500) { // Swipe must be quick
+        const absDeltaX = Math.abs(deltaX);
+        const absDeltaY = Math.abs(deltaY);
+
+        if (absDeltaX > SWIPE_THRESHOLD && absDeltaX > absDeltaY) {
+            // Horizontal swipe
+            if (deltaX > 0) {
+                // Swipe right - move piece right
+                movePiece(1, 0);
+            } else {
+                // Swipe left - move piece left
+                movePiece(-1, 0);
+            }
+        } else if (absDeltaY > SWIPE_THRESHOLD && absDeltaY > absDeltaX) {
+            // Vertical swipe
+            if (deltaY > 0) {
+                // Swipe down - hard drop
+                hardDrop();
+            }
+        }
+    } else if (!touchMoved) {
+        // Tap gesture - rotate piece
+        rotatePiece();
     }
 }
 
