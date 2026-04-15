@@ -205,32 +205,56 @@ const TETROMINOS = {
 };
 
 // Sound system functions
+async function resumeAudioContext() {
+    if (audioContext && audioContext.state === 'suspended') {
+        try {
+            await audioContext.resume();
+            console.log('Audio context resumed');
+            updateSoundButton();
+            return true;
+        } catch (e) {
+            console.warn('Failed to resume audio context:', e);
+            return false;
+        }
+    }
+    return true;
+}
+
 function initAudio() {
     try {
         audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        // Modern browsers suspend AudioContext by default
+        if (audioContext.state === 'suspended') {
+            console.log('Audio context suspended, will resume on user interaction');
+        }
     } catch (e) {
-        console.warn('Web Audio API not supported');
+        console.warn('Web Audio API not supported:', e);
         soundEnabled = false;
     }
+    updateSoundButton();
 }
 
 function playTone(frequency, duration, type = 'sine', volume = 0.1) {
-    if (!soundEnabled || !audioContext) return;
+    if (!soundEnabled || !audioContext || audioContext.state !== 'running') return;
 
-    const oscillator = audioContext.createOscillator();
-    const gainNode = audioContext.createGain();
+    try {
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
 
-    oscillator.connect(gainNode);
-    gainNode.connect(audioContext.destination);
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
 
-    oscillator.frequency.value = frequency;
-    oscillator.type = type;
+        oscillator.frequency.value = frequency;
+        oscillator.type = type;
 
-    gainNode.gain.setValueAtTime(volume * masterVolume, audioContext.currentTime);
-    gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + duration);
+        gainNode.gain.setValueAtTime(volume * masterVolume, audioContext.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + duration);
 
-    oscillator.start(audioContext.currentTime);
-    oscillator.stop(audioContext.currentTime + duration);
+        oscillator.start(audioContext.currentTime);
+        oscillator.stop(audioContext.currentTime + duration);
+    } catch (e) {
+        console.warn('Error playing tone:', e);
+    }
 }
 
 function playMoveSound() {
@@ -269,11 +293,27 @@ function playLevelUpSound() {
     setTimeout(() => playTone(1047, 0.15, 'sine', 0.3), 300); // C (octave higher)
 }
 
-function toggleSound() {
+async function toggleSound() {
+    // If audio is suspended, try to resume it first
+    if (audioContext && audioContext.state === 'suspended') {
+        const resumed = await resumeAudioContext();
+        if (!resumed) return; // Don't toggle if we can't resume
+    }
+
     soundEnabled = !soundEnabled;
+    updateSoundButton();
+}
+
+function updateSoundButton() {
     const soundBtn = document.getElementById('sound-btn');
     if (soundBtn) {
-        soundBtn.textContent = soundEnabled ? '🔊' : '🔇';
+        if (!audioContext || audioContext.state !== 'running') {
+            soundBtn.textContent = '🔇';
+            soundBtn.title = 'Audio suspended - click to resume';
+        } else {
+            soundBtn.textContent = soundEnabled ? '🔊' : '🔇';
+            soundBtn.title = soundEnabled ? 'Sound on' : 'Sound off';
+        }
     }
 }
 
@@ -311,6 +351,11 @@ let dropInterval = 1000; // milliseconds
 let canvas, ctx;
 let nextCanvas, nextCtx;
 
+// Audio elements
+let audioContext = null;
+let soundEnabled = true;
+let masterVolume = 0.5;
+
 // Initialize the game
 function init() {
     // Get canvas elements
@@ -329,6 +374,14 @@ function init() {
     document.getElementById('start-btn').addEventListener('click', startGame);
     document.getElementById('pause-btn').addEventListener('click', pauseGame);
     document.addEventListener('keydown', handleKeyPress);
+
+    // Set up audio resume on user interaction
+    const resumeOnInteraction = async () => {
+        await resumeAudioContext();
+    };
+    document.addEventListener('click', resumeOnInteraction);
+    document.addEventListener('keydown', resumeOnInteraction);
+    document.addEventListener('touchstart', resumeOnInteraction);
 
     // Initial render
     render();
